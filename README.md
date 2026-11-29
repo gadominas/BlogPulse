@@ -21,33 +21,27 @@ Pick your blogs. Open BlogPulse. Read what's new.
 </div>
 <!-- header:end -->
 
-<p align="center">
-  <img src="docs/screenshots/01-unread.png" width="31%" alt="Unread posts grouped by day, with topic pills, AI summaries, New and Pick tags, stars, Listen and TL;DR buttons">
-  <img src="docs/screenshots/02-story.png" width="31%" alt="The Story: an AI-written briefing of the posts since the last visit, with a cited TL;DR box">
-  <img src="docs/screenshots/03-tldr.png" width="31%" alt="A TL;DR opened inside the list under a post: an AI summary with key points">
-</p>
-
 > [!NOTE]
-> Screenshots are rendered from the app's real interface with invented sample data. The blog names come from BlogPulse's built-in list of engineering blogs; every post, summary, story and invite shown is invented and was not published by those companies.
+> Screenshots are rendered from the app's real interface with invented sample data. The blog names come from BlogPulse's built-in list of engineering blogs; every post, summary, story and invite shown is invented and was not published by those companies. The video is recorded from the real script in the Scriptable emulator, not on a phone, with the same invented posts and the AI's answers scripted, so every recording is the same.
 
 > [!IMPORTANT]
 > **Independent.** Not affiliated with Feedly or with any blog it reads; posts belong to their publishers. See [Disclaimer](#disclaimer).
 
-## Highlights
+## See it in action
 
-- **Checked on open.** Every blog you follow is checked in parallel each time you open BlogPulse. New posts get a blue edge and a **New** tag, grouped by day or by week. Pull the list down and hold to check again, or tap refresh.
-- **The Story.** The latest posts blended into one short article with a TL;DR box, "Start with these" picks and numbered links back to every post it draws on. One per topic, for *Since last visit*, *Today* or *This week*.
-- **TL;DR in place.** Tap **TL;DR** on any post to see its main point, key facts and why it matters, right in the list. Without AI, the key sentences are extracted from the article itself.
-- **Topic pages.** Tech, AI, Finance, Health & Medicine, Science, Fashion & Style and more, filled automatically. Swipe left and right between them, or pin a whole blog to a topic.
-- **Invite to read.** Write a short note inviting a colleague to read a post, following your own instructions (tone, length, language), then share it anywhere.
-- **Read later.** Tap the bookmark on any post to keep it on the **Read later** tab. Tap **Done** when you've read it, or **Clear finished** to remove every read one.
-- **Listen.** Have a day's posts, the Story, a TL;DR or a full article read aloud, with a player that shows progress and time left. Use your iPhone's own voices (free, offline) or a natural **✦ AI voice** from OpenAI.
-- **Follow any blog.** Search by name in a built-in list of engineering blogs and Feedly's public directory, or paste any blog address. The RSS or Atom feed is found for you.
-- **Ratings and Picks.** Rate posts 1 to 3 stars. **Picks** surfaces unread posts like the ones you rated highest.
-- **Made like the other apps.** A launch screen, Settings with six colour themes and every limit on screen, AI on your own Claude or OpenAI key with token usage, a Home Screen widget and one-tap updates, all from the shared [app-blueprints](https://github.com/gadominas/app-blueprints).
+<p align="center">
+  <a href="docs/media/intro.mp4"><img src="docs/media/intro-card.webp" width="31%" alt="BlogPulse in action: new posts scanned, one read as a TL;DR in place and rated three stars, then the Story that blends the latest posts"></a>
+</p>
+<p align="center"><a href="docs/media/intro.mp4"><b>▶ Watch the full intro</b></a> (0:38)</p>
+<p align="center">Or take the tour, with a feed you can sort through yourself, on the <a href="https://gadominas.github.io/BlogPulse/"><b>BlogPulse site</b></a>.</p>
 
 ## Screenshots
 
+<p align="center">
+  <img src="docs/screenshots/01-unread.png" width="31%" alt="Unread posts grouped by day, with topic pills, AI summaries, New and Pick tags, stars, Article and TL;DR buttons">
+  <img src="docs/screenshots/02-story.png" width="31%" alt="The Story: an AI-written briefing of the posts since the last visit, with a cited TL;DR box">
+  <img src="docs/screenshots/03-tldr.png" width="31%" alt="A TL;DR opened inside the list under a post: an AI summary with key points">
+</p>
 <p align="center">
   <img src="docs/screenshots/04-topics.png" width="31%" alt="The AI topic page: only AI posts, grouped by day, with the topic pill highlighted">
   <img src="docs/screenshots/05-invite.png" width="31%" alt="Invite to read: who it's for, your instructions, preset chips and an AI-written message with Share and Copy">
@@ -67,6 +61,19 @@ Pick your blogs. Open BlogPulse. Read what's new.
   <img src="docs/screenshots/13-dark.png" width="31%" alt="The Picks tab in dark mode, showing two picked posts">
   <img src="docs/screenshots/14-widget.png" width="31%" alt="Medium Home Screen widget: top pick, the latest Story line and another unread post">
 </p>
+
+## Highlights
+
+- **Checked on open.** Every blog you follow is checked in parallel each time you open BlogPulse. New posts get a blue edge and a **New** tag, grouped by day or by week. Pull the list down and hold to check again, or tap refresh.
+- **The Story.** The latest posts blended into one short article with a TL;DR box, "Start with these" picks and numbered links back to every post it draws on. One per topic, for *Since last visit*, *Today* or *This week*.
+- **TL;DR in place.** Tap **TL;DR** on any post to see its main point, key facts and why it matters, right in the list. Without AI, the key sentences are extracted from the article itself.
+- **Topic pages.** Tech, AI, Finance, Health & Medicine, Science, Fashion & Style and more, filled automatically. Swipe left and right between them, or pin a whole blog to a topic.
+- **Invite to read.** Write a short note inviting a colleague to read a post, following your own instructions (tone, length, language), then share it anywhere.
+- **Read later.** Tap the bookmark on any post to keep it on the **Read later** tab. Tap **Done** when you've read it, or **Clear finished** to remove every read one.
+- **Listen.** Have a day's posts, the Story, a TL;DR or a full article read aloud, with a player that shows progress and time left. Use your iPhone's own voices (free, offline) or a natural **✦ AI voice** from OpenAI.
+- **Follow any blog.** Search by name in a built-in list of engineering blogs and Feedly's public directory, or paste any blog address. The RSS or Atom feed is found for you.
+- **Ratings and Picks.** Rate posts 1 to 3 stars. **Picks** surfaces unread posts like the ones you rated highest.
+- **Made like the other apps.** A launch screen, Settings with six colour themes and every limit on screen, AI on your own Claude or OpenAI key with token usage, a Home Screen widget and one-tap updates, all from the shared [app-blueprints](https://github.com/gadominas/app-blueprints).
 
 ## Install
 
@@ -230,6 +237,10 @@ BlogPulse reads the public RSS or Atom feed each blog already publishes. When yo
 
 BlogPulse follows five shared blueprints: in-app updates, settings, AI configuration, launch screen and widgets. **Settings › Built with** lists them with their versions; [docs/BLUEPRINTS.md](docs/BLUEPRINTS.md) adds the deviations.
 
+### Tests
+
+`tests/` runs the real `BlogPulse.js` in Node with Scriptable's APIs replaced by stand-ins and taps through 23 scenarios, from first start to the widget, with fixed answers instead of the network and the AI: `cd tests && npm install && node run.js`. See [docs/TESTING.md](docs/TESTING.md).
+
 ## Troubleshooting
 
 | Problem | Try this |
@@ -243,10 +254,6 @@ BlogPulse follows five shared blueprints: in-app updates, settings, AI configura
 | The voice sounds robotic | Download an Enhanced or Premium voice in iOS Settings › Accessibility › Spoken Content › Voices, then pick it in **Settings › Listening** |
 | An update says GitHub is serving the old version | Wait a few minutes after a release and tap **Try again** |
 | BlogPulse won't open, or stays on "Loading your posts…" | Swipe Scriptable away to quit it, open it again, and run **Install BlogPulse** once. If it still sticks, the screen shows what it was waiting for, and **Settings › Updates › Start-up log** shows each step of the last openings |
-
-## Tests
-
-`tests/` runs the real `BlogPulse.js` in Node with Scriptable's APIs replaced by stand-ins and taps through 23 scenarios, from first start to the widget, with fixed answers instead of the network and the AI: `cd tests && npm install && node run.js`. See [docs/TESTING.md](docs/TESTING.md).
 
 ## Built with
 

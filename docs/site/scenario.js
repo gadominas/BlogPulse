@@ -134,6 +134,7 @@ function usageJSON() {
 function settingsJSON(over) {
   return Object.assign({
     groupBy: 'day', view: 'unread', readOnOpen: false, ai: true, aiProvider: 'anthropic', lastSession: LAST_SESSION, lastScan: NOW - 15 * H,
+    usageAsked: true,   // the one-time anonymous-usage question, already answered, so shots show the posts
     checkUpdates: true, speechEngine: 'device', ttsModel: 'gpt-4o-mini-tts', ttsVoice: 'coral', ttsInstructions: '',
     theme: 'auto', density: 'comfortable', font: 'sans', textSize: 1, storyScope: 'new', category: 'all',
     models: { anthropic: { at: NOW - 6 * DAY, list: [

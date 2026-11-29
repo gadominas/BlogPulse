@@ -20,6 +20,8 @@
     "text-to-speech"
   ],
   "install": {
+    "repo": "gadominas/BlogPulse",
+    "branch": "main",
     "kept": "Your blogs, posts and settings are kept.",
     "firstRun": "Open it and follow your first blogs."
   }
