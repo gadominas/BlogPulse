@@ -30,6 +30,7 @@ module.exports = {
   shot: video.shot,
   routes: [{ match: 'api.anthropic.com/v1/messages', respond: async (req) => Object.assign({ delay: pause.ai }, await AI.respond(req)) }],
   settle: 4800,   // past the launch screen and the open check's toast (scenario.js)
+  cover: { shots: ['story', 'scan'] },   // the site's poster: the front phone, then the one behind (promo.js › cover)
   site: {
     headline: 'Marius catches up on his blogs in a minute',
     lead: 'A dozen engineering blogs and ten minutes a morning. BlogPulse checks them all, opens the gist of a post in place, and blends the rest into one short Story.',
