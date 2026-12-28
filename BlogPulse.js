@@ -20,7 +20,7 @@
  */
 
 // This build's version. When releasing, bump it and add a matching entry to releases.json.
-const VERSION = '1.23.0';
+const VERSION = '1.24.0';
 const APP_ID = 'blogpulse';   // unique per app, never changes
 const REPO_RAW = 'https://raw.githubusercontent.com/gadominas/BlogPulse/main/';
 const SCRIPT_FILE = 'BlogPulse.js';   // the script's file name in the repository
@@ -65,6 +65,7 @@ const BLUEPRINTS = [
   { id: 'ai-configuration', name: 'AI configuration', version: '1.0.2', since: '1.23.0' },
   { id: 'launch-screen', name: 'Launch screen', version: '1.0.2', since: '1.23.0' },
   { id: 'widgets', name: 'Widgets', version: '1.1.1', since: '1.22.0' },
+  { id: 'portrait-only', name: 'Portrait only', version: '1.0.0', since: '1.24.0' },
   { id: 'ai-invitation', name: 'AI invitation', version: '1.2.2', since: '1.23.0' },
   { id: 'audio-playback', name: 'Sound in silent mode', version: '1.0.2', since: '1.23.0' },
   { id: 'read-aloud', name: 'Read aloud', version: '1.2.4', since: '1.23.0' },
@@ -79,6 +80,7 @@ const BLUEPRINT_ABOUT = {
   'ai-configuration': { what: "How the app connects to Claude or OpenAI.", does: "Keeps your key in the iPhone Keychain, lets you pick the provider and model, tests the connection and counts the tokens each feature uses.", drives: "Settings › AI settings, every AI feature, and the ✦ AI label on everything AI wrote.", why: "Your key goes only to its own provider, you can see what AI uses, and the app still works without a key." },
   'launch-screen': { what: "The branded screen the app opens on.", does: "Shows the app's logo, name and tagline for about two and a half seconds; a tap skips it, and Reduce Motion keeps it still.", drives: "The first moment after the app opens, with the same logo as the icon and the widget.", why: "The app starts the same recognisable way every time while its page gets ready behind the screen, and the screen can never get stuck." },
   'widgets': { what: "The shared design for the app's Home Screen and Lock Screen widgets.", does: "Draws the app's logo and name, one headline figure or title, a few rows and an updated line, from the app's own data.", drives: "Every widget size, the Lock Screen versions, and the widget's settings.", why: "Widgets name their app, look like one family, say when their data is old, and never show a script error." },
+  'portrait-only': { what: "The app stays upright: turn your iPhone or iPad sideways and the screen doesn't turn with it.", does: "When the device turns, the app turns the other way, so it stays upright in your hand, at the place you were, as if rotation were locked.", drives: "Every screen of the app, its sheets and its launch screen; not iOS's own keyboard, prompts and share sheet, which turn with the device.", why: "The app is laid out for portrait; sideways it would squeeze into a wide, short window and lose your place." },
   'ai-invitation': { what: "A short card that shows what AI adds to this app.", does: "While no AI key is set, it names three things AI can do here and takes you straight to adding a key; it comes back every few days at most, and Don't remind me again ends it.", drives: "The invitation at launch, and the hand-over to Settings › AI settings.", why: "Features that need a key are hidden without one, so they are easy to miss; this shows them without nagging or covering anything else." },
   'audio-playback': { what: "The rule that lets sound you asked for play with the Ring/Silent switch on.", does: "While the app reads, speaks or plays a sound you started, it tells iOS it is a media player, and gives sound back to other apps when it stops.", drives: "Reading aloud, spoken words, timer beeps and any other sound the app makes.", why: "Without it, iOS silently mutes the app while it looks as if it is playing." },
   'read-aloud': { what: "The shared way the app reads text aloud, with an optional reader for articles.", does: "Reads posts, summaries or stories with an iPhone or AI voice, highlights the sentence being read, and shows how much is left.", drives: "The Listen buttons, the player at the bottom, the text view, the reader and Settings › Listening.", why: "You can listen hands-free and always know what is being read, from where, and for how long." },
@@ -3102,7 +3104,7 @@ body.locked{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 button:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:6px}
 
-#top{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(env(safe-area-inset-top) + 12px) 18px 0;border-bottom:1px solid var(--rule)}
+#top{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(var(--sat) + 12px) 18px 0;border-bottom:1px solid var(--rule)}
 .tb{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .brand{font:700 calc(28px * var(--ts))/1 var(--display);letter-spacing:-.02em;margin:0}
 .status{color:var(--muted);font-size:calc(13.5px * var(--ts));margin-top:6px}
@@ -3242,10 +3244,10 @@ html[data-font=serif] .st-sec p{font-family:var(--serif)}
 
 .sheet{position:fixed;inset:0;z-index:10;background:var(--paper);transform:translateY(102%);transition:transform .28s ease;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet.open{transform:none}
-.sh-head{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px 12px;border-bottom:1px solid var(--rule)}
+.sh-head{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:calc(var(--sat) + 14px) 18px 12px;border-bottom:1px solid var(--rule)}
 .sh-head h2{font:700 calc(24px * var(--ts))/1 var(--display);margin:0}
 .link{color:var(--signal);font-weight:600;font-size:16px}
-.sh-body{padding:16px 18px calc(env(safe-area-inset-bottom) + 40px)}
+.sh-body{padding:16px 18px calc(var(--sab) + 40px)}
 .field{display:flex;gap:8px}
 .field input{flex:1;min-width:0;font:16px var(--sans);padding:11px 13px;border-radius:10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink)}
 .field input:focus{outline:2px solid var(--signal);outline-offset:-1px}
@@ -3273,7 +3275,7 @@ button.srow.bp{width:100%;background:none;border:0;border-bottom:1px solid var(-
 .sm .ico,.tl-listen .ico{width:15px;height:15px}
 .card.speaking{box-shadow:inset 4px 0 0 var(--amber)}
 .voicesel{display:block;width:100%;margin-top:8px;font:16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:9px;padding:9px 10px}
-#player{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:30;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+#player{position:fixed;left:10px;right:10px;bottom:calc(var(--sab) + 10px);z-index:30;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 8px 28px rgba(0,0,0,.28)}
 #player[hidden]{display:none}
 #player{flex-wrap:wrap}
 .pl-foot{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-top:2px}
@@ -3282,7 +3284,7 @@ button.srow.bp{width:100%;background:none;border:0;border-bottom:1px solid var(-
 .pl-prog i{position:relative;display:block;height:4px;width:0;border-radius:2px;background:var(--signal);transition:width .25s linear}
 #plTime{font-size:11.5px;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
 body.playing #list{padding-bottom:120px}
-body.playing #toast{bottom:calc(env(safe-area-inset-bottom) + 112px)}
+body.playing #toast{bottom:calc(var(--sab) + 112px)}
 .pinbtn{flex:none;width:30px;height:26px;margin:-4px -6px -4px 2px;display:grid;place-items:center;color:var(--muted)}
 .pinbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .pinbtn.on{color:var(--amber)}
@@ -3374,8 +3376,8 @@ html[data-font=serif] .ra-p{font-family:var(--serif)}
 .eq i:nth-child(2){animation-delay:-.35s}.eq i:nth-child(3){animation-delay:-.7s}
 #player.paused .eq i{animation:none;height:40%}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;
-  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:88vw;text-align:center;transition:opacity .2s,transform .2s}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 22px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;
+  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;max-width:calc(88 * var(--pvw));text-align:center;transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .tlbtn{display:inline-flex;align-items:center;gap:4px;flex:none;min-height:32px;padding:4px 10px 4px 9px;border-radius:16px;background:var(--signal-wash);color:var(--signal);border:1.5px solid var(--signal);font-weight:700;font-size:calc(13px * var(--ts));letter-spacing:.01em;white-space:nowrap;transition:transform .1s,background .15s}
 .tlbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -3421,7 +3423,7 @@ html[data-font=serif] .ra-p{font-family:var(--serif)}
 .badge-ai{display:inline-block;font-size:calc(12px * var(--ts));font-weight:700;color:var(--signal);background:var(--signal-wash);border-radius:6px;padding:2px 8px}
 .badge-ex{display:inline-block;font-size:calc(12px * var(--ts));font-weight:600;color:var(--ink-2);border:1px dashed var(--muted);border-radius:6px;padding:1px 8px}
 #tldr{z-index:12}
-.tl{max-width:680px;margin:0 auto;padding:6px 20px calc(env(safe-area-inset-bottom) + 40px)}
+.tl{max-width:680px;margin:0 auto;padding:6px 20px calc(var(--sab) + 40px)}
 .tl-h{font:700 calc(24px * var(--ts))/1.2 var(--display);margin:0 0 12px}
 .tl-lead{font-size:calc(18px * var(--ts));line-height:1.55;font-weight:500;margin:10px 0 12px}
 .tl-pts{padding-left:1.2em;margin:0 0 16px}
@@ -3458,7 +3460,7 @@ html[data-font=serif] .ra-p{font-family:var(--serif)}
 #invdlg .updgo[disabled]{opacity:.65}
 #invdlg .qi-f{margin:4px 0 6px;padding:0;border:0;background:none}
 #invdlg .qi-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#invdlg .updp{max-height:88vh;overflow-y:auto}
+#invdlg .updp{max-height:calc(88 * var(--pvh));overflow-y:auto}
 .inv-out textarea{margin-top:8px}
 .inv-actions{display:flex;gap:8px;margin-top:10px}
 .inv-actions .primary{flex:1;text-align:center}
@@ -3484,7 +3486,7 @@ html[data-font=serif] .ra-p{font-family:var(--serif)}
 .listbar .sm{display:inline-flex;align-items:center;font-weight:600}
 .listbar .ico{width:15px;height:15px;stroke-width:2.4}
 .listbar .ico path:first-child{fill:none;stroke:currentColor}
-.updp{width:100%;background:var(--sheet);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;animation:updup .25s ease-out}
+.updp{width:100%;background:var(--sheet);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 18px calc(16px + var(--sab));display:flex;flex-direction:column;gap:8px;animation:updup .25s ease-out}
 @keyframes updup{from{transform:translateY(40px);opacity:.4}}
 .updtag{align-self:flex-start;background:var(--signal);color:var(--sheet);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
 .updt{margin:6px 0 0;font:700 calc(22px * var(--ts))/1.2 var(--display);letter-spacing:-.01em}
@@ -3529,13 +3531,13 @@ html[data-font=serif] .ra-p{font-family:var(--serif)}
   #aiinv,#aiinv.out,.aiinv-card,#aiinv.out .aiinv-card,.aiinv-perks li,.aiinv-spark,.aiinv-go,.aiinv-nudge{animation:none}
   #aiinv.out{opacity:0;transition:opacity .2s}
 }
-.ver{text-align:center;color:var(--muted);font-size:12px;margin:0;padding:0 0 calc(env(safe-area-inset-bottom) + 24px)}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin:0;padding:0 0 calc(var(--sab) + 24px)}
 #aisheet{z-index:14}
 #bpabout{position:fixed;inset:0;z-index:15;pointer-events:none}
 #bpabout.open{pointer-events:auto}
 .bp-dim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
 #bpabout.open .bp-dim{opacity:1}
-.bp-card{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-top:1px solid var(--rule);border-radius:20px 20px 0 0;padding:18px 20px calc(env(safe-area-inset-bottom) + 28px);transform:translateY(102%);transition:transform .28s ease}
+.bp-card{position:absolute;left:0;right:0;bottom:0;max-height:calc(86 * var(--pvh));overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-top:1px solid var(--rule);border-radius:20px 20px 0 0;padding:18px 20px calc(var(--sab) + 28px);transform:translateY(102%);transition:transform .28s ease}
 #bpabout.open .bp-card{transform:none}
 .bp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
 .bp-kick{display:block;font:700 calc(11.5px * var(--ts))/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
@@ -3643,8 +3645,122 @@ const SETTINGS_SVG = `<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 
 const THEME_IDS = ["ink", "sepia", "mint", "contrast", "slate", "night"];
 const initTheme = THEME_IDS.includes(settings.theme) ? settings.theme : (Device.isUsingDarkAppearance() ? "night" : "ink");
 
+// Portrait only (app-blueprints · portrait-only 1.0.0), generated from portrait-head.html by tools/portrait-snippet.js.
+// Paste above buildHTML() and put ${PORTRAIT_HEAD} in the <head> of every page the app builds, right after the viewport
+// <meta> and before any other <style> or <script>. Never edit it by hand: change portrait-head.html and regenerate.
+const PORTRAIT_HEAD = [
+  "<style>",
+  "/* Portrait only (app-blueprints · portrait-only): sideways, <html> turns the other way and stays upright on the phone,",
+  "   and <body> becomes the page's scroller inside it, so position:fixed parts (sheets, bars, toasts) stay put while it scrolls.",
+  "   --sat --sab --sal --sar: the safe-area insets on the page's own top, bottom, left and right; --pvh --pvw: 1% of the",
+  "   page's own height and width. Use them in place of env(safe-area-inset-*) and vh/vw, which follow the glass. */",
+  "html{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--pvh:1vh;--pvw:1vw}",
+  "html[data-rot]{width:100vh;height:100vw;overflow:hidden;transform-origin:0 0;--pvh:1vw;--pvw:1vh}",
+  "html[data-rot=\"90\"]{transform:rotate(-90deg) translateX(-100%);--sat:env(safe-area-inset-left,0px);--sab:env(safe-area-inset-right,0px);--sal:env(safe-area-inset-bottom,0px);--sar:env(safe-area-inset-top,0px)}",
+  "html[data-rot=\"-90\"]{transform:rotate(90deg) translateY(-100%);--sat:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-left,0px);--sal:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-bottom,0px)}",
+  "html[data-rot] body{box-sizing:border-box;height:100%;min-height:0;margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}",
+  "</style>",
+  "<script>",
+  "// Portrait only (app-blueprints · portrait-only). Scriptable can't lock its window's orientation and iOS doesn't let a",
+  "// page lock it, so when the phone turns sideways <html> turns the other way (data-rot on <html>, the CSS above) and",
+  "// stays upright on the phone, as if rotation were locked. While it's turned, the page still sees a portrait world:",
+  "// touch and mouse coordinates, getBoundingClientRect(), elementFromPoint(), innerWidth/innerHeight and the window's",
+  "// scrolling (scrollY, scrollTo, scroll events, document.scrollingElement) are all in the upright page's terms, so the",
+  "// app's own code needs no changes. Runs first in <head>; ES5, no backticks, no template placeholders.",
+  "(function () {",
+  "  var W = window, D = document, H = D.documentElement;",
+  "  if (W.__portrait) return;",
+  "  function desc(o, k) { for (var p = o; p; p = Object.getPrototypeOf(p)) { var d = Object.getOwnPropertyDescriptor(p, k); if (d) return d; } return null; }",
+  "  function reader(o, k) { var d = desc(o, k); return !d ? function () { return 0; } : d.get ? function () { return d.get.call(o); } : function () { return d.value; }; }",
+  "  function def(o, k, d) { try { d.configurable = true; Object.defineProperty(o, k, d); return true; } catch (e) { return false; } }",
+  "  var real = {",
+  "    w: reader(W, 'innerWidth'), h: reader(W, 'innerHeight'),",
+  "    angle: function () {",
+  "      var a = W.screen && screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : (typeof W.orientation === 'number' ? W.orientation : 0);",
+  "      return ((a % 360) + 360) % 360;",
+  "    }",
+  "  };",
+  "  var rot = '', pos = 0, busy = false;",
+  "  var seGet = (desc(D, 'scrollingElement') || {}).get, stD = desc(Element.prototype, 'scrollTop') || desc(H, 'scrollTop');",
+  "  var sX = reader(W, 'scrollX'), sY = reader(W, 'scrollY'), wScrollTo = W.scrollTo, wScrollBy = W.scrollBy;",
+  "  function docScroller() { return (seGet && seGet.call(D)) || H; }",
+  "  function scroller() { return rot && D.body ? D.body : docScroller(); }",
+  "  // a point on the glass → the same point on the upright page, and back",
+  "  function pt(x, y) { var w = real.w(), h = real.h(); return rot === '90' ? { x: h - y, y: x } : rot === '-90' ? { x: y, y: w - x } : { x: x, y: y }; }",
+  "  function glass(x, y) { var w = real.w(), h = real.h(); return rot === '90' ? { x: y, y: h - x } : rot === '-90' ? { x: w - y, y: x } : { x: x, y: y }; }",
+  "  function rect(x, y, w, h) { return W.DOMRect ? new DOMRect(x, y, w, h) : { x: x, y: y, left: x, top: y, width: w, height: h, right: x + w, bottom: y + h }; }",
+  "",
+  "  // touches and clicks arrive in the page's terms",
+  "  function turnEvents(proto) {",
+  "    if (!proto) return;",
+  "    var cx = desc(proto, 'clientX'), cy = desc(proto, 'clientY'), px = desc(proto, 'pageX'), py = desc(proto, 'pageY');",
+  "    if (!cx || !cx.get || !cy || !cy.get) return;",
+  "    var at = function (e) { return pt(cx.get.call(e), cy.get.call(e)); };",
+  "    def(proto, 'clientX', { enumerable: true, get: function () { return rot ? at(this).x : cx.get.call(this); } });",
+  "    def(proto, 'clientY', { enumerable: true, get: function () { return rot ? at(this).y : cy.get.call(this); } });",
+  "    if (px && px.get) def(proto, 'pageX', { enumerable: true, get: function () { return rot ? at(this).x + D.body.scrollLeft : px.get.call(this); } });",
+  "    if (py && py.get) def(proto, 'pageY', { enumerable: true, get: function () { return rot ? at(this).y + D.body.scrollTop : py.get.call(this); } });",
+  "  }",
+  "  turnEvents(W.MouseEvent && MouseEvent.prototype);",
+  "  turnEvents(W.Touch && Touch.prototype);",
+  "",
+  "  // boxes and hit-testing in the page's terms",
+  "  var gbr = Element.prototype.getBoundingClientRect;",
+  "  Element.prototype.getBoundingClientRect = function () {",
+  "    var r = gbr.apply(this, arguments);",
+  "    if (!rot) return r;",
+  "    var w = real.w(), h = real.h();",
+  "    return rot === '90' ? rect(h - r.bottom, r.left, r.height, r.width) : rect(r.top, w - r.right, r.height, r.width);",
+  "  };",
+  "  var efp = D.elementFromPoint;",
+  "  if (efp) D.elementFromPoint = function (x, y) { if (rot) { var g = glass(x, y); x = g.x; y = g.y; } return efp.call(D, x, y); };",
+  "",
+  "  // the window's size and scrolling are the page's",
+  "  def(W, 'innerWidth', { get: function () { return rot ? real.h() : real.w(); } });",
+  "  def(W, 'innerHeight', { get: function () { return rot ? real.w() : real.h(); } });",
+  "  def(W, 'scrollY', { get: function () { return rot ? D.body.scrollTop : sY(); } });",
+  "  def(W, 'pageYOffset', { get: function () { return rot ? D.body.scrollTop : sY(); } });",
+  "  def(W, 'scrollX', { get: function () { return rot ? D.body.scrollLeft : sX(); } });",
+  "  def(W, 'pageXOffset', { get: function () { return rot ? D.body.scrollLeft : sX(); } });",
+  "  W.scrollTo = W.scroll = function () { return rot ? D.body.scrollTo.apply(D.body, arguments) : wScrollTo.apply(W, arguments); };",
+  "  W.scrollBy = function () { return rot ? D.body.scrollBy.apply(D.body, arguments) : wScrollBy.apply(W, arguments); };",
+  "  if (seGet) def(D, 'scrollingElement', { get: function () { return scroller(); } });",
+  "  if (stD && stD.get) def(H, 'scrollTop', { get: function () { return rot ? D.body.scrollTop : stD.get.call(H); }, set: function (v) { if (rot) D.body.scrollTop = v; else stD.set.call(H, v); } });",
+  "",
+  "  // the body's scroll is the window's: relay it, and remember where the reader is so a turn keeps the place",
+  "  D.addEventListener('scroll', function (e) {",
+  "    if (busy) return;",
+  "    var s = scroller();",
+  "    if ((real.w() > real.h()) === !!rot && (e.target === D || e.target === s)) pos = s.scrollTop;   // not mid-turn",
+  "    if (rot && e.target === D.body) { busy = true; try { D.dispatchEvent(new Event('scroll', { bubbles: true })); } catch (x) {} busy = false; }",
+  "  }, true);",
+  "",
+  "  function apply() {",
+  "    var a = real.angle(), side = real.w() > real.h() && (a === 90 || a === 270), r = side ? (a === 90 ? '90' : '-90') : '';",
+  "    if (r === rot) return;",
+  "    var keep = pos;",
+  "    rot = r;",
+  "    if (r) H.setAttribute('data-rot', r); else H.removeAttribute('data-rot');",
+  "    // turned, the window itself must not stay scrolled (it would shift the whole turned page off the glass): the body scrolls",
+  "    var put = function () { if (!D.body) return; busy = true; if (rot) { wScrollTo.call(W, 0, 0); D.body.scrollTop = keep; } else wScrollTo.call(W, 0, keep); busy = false; pos = keep; };",
+  "    put();",
+  "    if (W.requestAnimationFrame) requestAnimationFrame(put);",
+  "  }",
+  "  W.__portrait = { apply: apply, real: real, rot: function () { return rot; }, scroller: scroller, toPage: pt, toGlass: glass };",
+  "  // shared names other blueprints read (pull to refresh): the page's scroll position and a touch's point on the page",
+  "  W.__scrollTop = function () { return scroller().scrollTop; };",
+  "  W.__touchPoint = function (t) { return { x: t.clientX, y: t.clientY }; };",
+  "  apply();",
+  "  W.addEventListener('resize', apply);",
+  "  W.addEventListener('orientationchange', function () { apply(); setTimeout(apply, 120); });",
+  "  if (W.screen && screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', apply);",
+  "})();",
+  "</script>",
+].join('\n');
+
 const buildHTML = () => `<!doctype html><html data-theme="${initTheme}" data-font="${settings.font === "serif" ? "serif" : "sans"}" style="--ts:${+settings.textSize || 1}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+${PORTRAIT_HEAD}
 <style>${CSS}</style></head><body class="d-${["compact", "tiny"].includes(settings.density) ? settings.density : "comfortable"}">
 <div class="splash" id="splash" role="img" aria-label="BlogPulse. Scan. Read. Rate.">
   <div class="spIcon"><svg viewBox="0 0 240 240" aria-hidden="true">
